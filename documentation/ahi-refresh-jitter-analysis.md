@@ -10,6 +10,8 @@ Measured end to end on 2026-10-09 with the air unit (OpenIPC SSC30KQ, INAV over 
 
 A ground-side fixed-cadence display slot with a 20 ms margin, as proposed, would still see about one slot in four without a fresh sample on today's stream. Fixing the source first (missing replies, serial saturation) is what makes a small margin realistic.
 
+Follow-up 2026-11-07: a desk reproduction and the ToDo plan for smoothing the ladder are in [ahi-flicker-todo.md](ahi-flicker-todo.md).
+
 ## Update 2026-10-18: INAV request spacing and the new poll schedule
 
 A direct test against the INAV FC found a rule the analysis below did not know about: **INAV answers only the first of two MSP requests that arrive less than about 10 ms apart.** The second gets an MSP error frame (`$M!`), which msposd's parser drops without a trace. A scratch tool on the camera sent request pairs at 30 Hz:
